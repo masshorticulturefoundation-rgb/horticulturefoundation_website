@@ -9,6 +9,7 @@ import { EASE_EDITORIAL } from '@/lib/motion';
 import { prefetchRoute } from '@/app/router';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/layout/Container';
+import { optimizeCloudinaryUrl } from '@/utils/cloudinary-url';
 import { cn } from '@/utils/cn';
 
 export function Navbar() {
@@ -49,18 +50,18 @@ export function Navbar() {
           >
             {siteImages.logo ? (
               <img
-                src={siteImages.logo}
+                src={optimizeCloudinaryUrl(siteImages.logo, { width: 160, crop: 'limit' })}
                 alt={`${organization.name} logo`}
-                className="h-10 w-10 shrink-0 rounded-full object-contain sm:h-11 sm:w-11"
-                width={44}
-                height={44}
+                className="h-12 w-12 shrink-0 rounded-full object-contain sm:h-14 sm:w-14"
+                width={56}
+                height={56}
               />
             ) : (
               <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-green/60 text-forest-green sm:h-11 sm:w-11"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-light-green/60 text-forest-green sm:h-14 sm:w-14"
                 aria-hidden="true"
               >
-                <Leaf className="h-5 w-5 sm:h-6 sm:w-6" />
+                <Leaf className="h-6 w-6 sm:h-7 sm:w-7" />
               </span>
             )}
             <div className="min-w-0 leading-tight">
