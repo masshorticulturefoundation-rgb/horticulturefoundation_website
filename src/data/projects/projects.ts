@@ -536,7 +536,7 @@ export const projects: Project[] = [
 
       income: {
         heading: 'Income, Costs and Profit',
-        dailyObjectiveValue: '₹500 / day',
+        dailyObjectiveValue: '₹1,000 / day',
         dailyObjectiveNote:
           'Project daily income objective for participating homemakers. This is a stated target — NOT a guaranteed net profit.',
         priceRangeValue: '₹800 – ₹3,000 / kg',
@@ -657,9 +657,9 @@ export const projects: Project[] = [
             'The project outlines support for 200 plants with grow bags. Please verify directly with Mass Horticulture Foundation whether they are free, subsidised, or included in the registration fee.',
         },
         {
-          question: 'Is ₹500 per day guaranteed profit?',
+          question: 'Is ₹1,000 per day guaranteed profit?',
           answer:
-            'No. ₹500 per day is stated as a project objective for homemakers — not a guaranteed net profit. Actual earnings depend on yield, flower quality, actual purchase rates, and all cultivation expenses.',
+            'No. ₹1,000 per day is stated as a project objective for participating homemakers — not a guaranteed net profit. Actual earnings depend on yield, flower quality, actual purchase rates, and all cultivation expenses.',
         },
         {
           question: 'Is ₹800–₹3,000 per kg a fixed purchase price?',
@@ -695,7 +695,7 @@ export const projects: Project[] = [
         '8. Confirm expected time from planting to first commercial harvest (under what conditions ~3 months applies).',
         '9. Confirm realistic yield per day / month / season from 200 plants and harvest days per month.',
         '10. Confirm whether the ~1 hour daily work estimate includes watering, maintenance, and harvesting.',
-        '11. Confirm whether ₹500/day means gross sales or net income, and whether it is an objective or estimate.',
+        '11. Confirm whether ₹1,000/day means gross sales or net income, and whether it is an objective or estimate.',
         '12. Confirm source and time period for the ₹800–₹3,000/kg price range.',
         '13. Verify exact wording, geographical coverage, period, and meaning of the ₹30–40 crore market reference.',
         '14. Confirm whether Mass Horticulture Foundation buys all flowers harvested by participants or subject to demand/quality.',
