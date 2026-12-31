@@ -6,6 +6,8 @@ export const organization: OrganizationInfo = {
   tagline: 'Cultivate • Empower • Prosper',
   description:
     'Mass Horticulture Foundation is dedicated to promoting sustainable horticulture, community participation, and farmer support.',
+  // Add verified registration number here once confirmed (e.g. 'Reg. No. ...'):
+  registrationNumber: undefined,
 };
 
 export const focusAreas: FocusArea[] = [

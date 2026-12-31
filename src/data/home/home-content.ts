@@ -79,10 +79,10 @@ export const homeContent: HomeContent = {
       'Verified project details are being finalized and will be published here soon.',
   },
   communityPreview: {
-    eyebrow: 'Community Network',
-    title: 'Our Community Groups',
+    eyebrow: 'Organised by Mass Horticulture Foundation',
+    title: 'Groups Formed & Organised by Us',
     subtitle:
-      'Collective participation through local self-help, joint liability, and farmer groups.',
+      'Self-help, joint liability, farmers, and women’s horticulture groups led and coordinated by Mass Horticulture Foundation.',
     ctaLabel: 'View All Groups',
     ctaTo: '/groups',
   },

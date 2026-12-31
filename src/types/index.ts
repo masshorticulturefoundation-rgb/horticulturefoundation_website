@@ -3,6 +3,8 @@ export interface OrganizationInfo {
   shortName: string;
   tagline: string;
   description: string;
+  /** Optional verified trust/society registration number. Leave undefined until confirmed. */
+  registrationNumber?: string;
 }
 
 export interface FocusArea {
@@ -147,6 +149,185 @@ export interface OrganizationLocation {
   embedUrl: string | null;
 }
 
+export interface ProjectSnapshotHighlight {
+  label: string;
+  value: string;
+  iconName: 'maximize' | 'sprout' | 'users' | 'handshake';
+}
+
+export interface ProjectSnapshotBlock {
+  question: string;
+  answer: string;
+  iconName: 'info' | 'flower' | 'users' | 'handshake';
+}
+
+export interface ProjectSnapshotStep {
+  title: string;
+  description: string;
+}
+
+export interface ProjectSnapshot {
+  heading: string;
+  summary: string;
+  highlights: ProjectSnapshotHighlight[];
+  blocks: ProjectSnapshotBlock[];
+  processHeading: string;
+  steps: ProjectSnapshotStep[];
+}
+
+export interface BrochureProjectDetails {
+  projectIdentity: {
+    projectName: string;
+    theme: string;
+    crop: string;
+    approachSteps: string[];
+  };
+  organisation: {
+    name: string;
+    addressLines: string[];
+    fullAddress: string;
+    phone: string;
+    coordinatorRoleLabel: string;
+  };
+  overview: {
+    heading: string;
+    summary: string;
+    paragraphs: string[];
+  };
+  highlights: Array<{
+    label: string;
+    value: string;
+    note?: string;
+    iconName: 'ruler' | 'sprout' | 'indian-rupee' | 'clock' | 'calendar' | 'map-pin';
+  }>;
+  whyJasmine: {
+    heading: string;
+    intro: string;
+    points: string[];
+    explanation: string;
+  };
+  uses: {
+    heading: string;
+    items: Array<{
+      label: string;
+      iconName: 'flower' | 'sparkles' | 'flame' | 'heart' | 'sun' | 'store';
+    }>;
+  };
+  marketDemand: {
+    heading: string;
+    priceRange: string;
+    priceLabel: string;
+    priceExplanation: string;
+    occasionsHeading: string;
+    occasions: string[];
+    /** Kept in data only; NOT presented as a confirmed figure on the public UI. */
+    unverifiedMarketFigureReference: string;
+  };
+  landRequirements: {
+    heading: string;
+    landArea: string;
+    plantCount: string;
+    summary: string;
+    checklist: string[];
+  };
+  registration: {
+    heading: string;
+    amount: string;
+    amountNote: string;
+    description: string;
+    steps: string[];
+  };
+  organisationSupport: {
+    heading: string;
+    intro: string;
+    items: Array<{
+      title: string;
+      description: string;
+      iconName: 'sprout' | 'book-open' | 'eye' | 'refresh' | 'wrench' | 'store';
+    }>;
+  };
+  farmerResponsibilities: {
+    heading: string;
+    intro: string;
+    items: string[];
+    costAllocationNote: string;
+  };
+  cultivationStages: {
+    heading: string;
+    intro: string;
+    stages: Array<{
+      code: string;
+      title: string;
+      steps: string[];
+    }>;
+    technicalNote: string;
+  };
+  harvesting: {
+    heading: string;
+    summary: string;
+    dailyWorkNote: string;
+    firstFloweringNote: string;
+    points: string[];
+  };
+  marketingAndPayment: {
+    collectionHeading: string;
+    collectionDescription: string;
+    marketingHeading: string;
+    marketingDescription: string;
+    marketRouteReference: string;
+    paymentHeading: string;
+    paymentDescription: string;
+    paymentCycleReference: string;
+    processSteps: Array<{
+      title: string;
+      description: string;
+    }>;
+  };
+  income: {
+    heading: string;
+    dailyObjectiveValue: string;
+    dailyObjectiveNote: string;
+    priceRangeValue: string;
+    priceRangeNote: string;
+    formulas: Array<{
+      label: string;
+      formula: string;
+    }>;
+    expensesHeading: string;
+    expenses: string[];
+    examplesHeading: string;
+    examplesDisclaimer: string;
+    examples: Array<{
+      quantity: string;
+      rate: string;
+      grossSales: string;
+    }>;
+  };
+  beneficiaries: {
+    heading: string;
+    intro: string;
+    groups: Array<{
+      title: string;
+      description: string;
+    }>;
+    eligibilityNote: string;
+  };
+  benefitsAndObjectives: {
+    heading: string;
+    items: string[];
+  };
+  faqs: Array<{
+    question: string;
+    answer: string;
+  }>;
+  disclaimer: {
+    heading: string;
+    text: string;
+  };
+  /** Internal tracking only — MUST NOT be rendered publicly. */
+  internalVerificationNotes: string[];
+}
+
 export interface Project {
   id: string;
   slug: string;
@@ -165,6 +346,8 @@ export interface Project {
   crop?: string;
   targetBeneficiaries?: string;
   overview?: string[];
+  snapshot?: ProjectSnapshot;
+  brochure?: BrochureProjectDetails;
   location?: string;
   startYear?: number;
   status?: 'ongoing' | 'completed';

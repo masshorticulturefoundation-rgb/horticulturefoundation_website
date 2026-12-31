@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useRef, type CSSProperties, type PointerEvent, type RefObject } from 'react';
-import { Eye, Sprout, Target } from 'lucide-react';
+import { Eye, Target } from 'lucide-react';
 import { aboutContent } from '@/data/about/about-content';
 import { organization } from '@/data/site/organization';
 import { siteImages } from '@/config/images';
 import { Container } from '@/components/layout/Container';
-import { MaskedImage } from '@/components/motion/MaskedImage';
+import { AboutShowcaseImage } from '@/components/common/AboutShowcaseImage';
 
 /**
  * Writes a 0–1 scroll progress to the --p CSS variable without re-rendering.
@@ -91,12 +91,10 @@ export function AboutStorySections() {
 
   const sectionRef = useRef<HTMLElement>(null);
   const leadRef = useRef<HTMLParagraphElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
 
   useEntrance(sectionRef);
   useScrollProgress(leadRef, 0.9, 0.5); // words ink in
-  useScrollProgress(imageRef, 0.95, 0.15); // image grows to full width
   useScrollProgress(cardsRef, 1, 0.55); // cards slide together
 
   const panels = [
@@ -152,31 +150,19 @@ export function AboutStorySections() {
         </div>
       </Container>
 
-      {/* Foundation image with smooth GPU-only scale */}
-      <div
-        ref={imageRef}
-        className="relative mt-8 h-[55svh] min-h-80 overflow-hidden sm:mt-10 sm:h-[70svh] lg:h-[86svh] lg:min-h-96"
-      >
-        <div className="absolute inset-0 will-change-transform [transform:scale(calc(1.12_-_var(--p,1)*0.12))]">
-          <MaskedImage
-            src={siteImages.aboutIntro}
-            alt={`${organization.name} agricultural community`}
-            aspectClassName="h-full"
-            className="h-full"
-            width={1400}
-            fallbackLabel={organization.name}
-          />
-        </div>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark-green/70 via-transparent to-transparent" />
-        <div className="absolute top-5 left-1/2 flex w-max max-w-[85%] -translate-x-1/2 items-center gap-2 rounded-2xl border border-white/40 bg-dark-green/80 px-4 py-2 text-center text-xs font-medium text-white sm:px-5 sm:text-sm">
-          <Sprout className="h-4 w-4 shrink-0 text-light-green" aria-hidden="true" />
-          <span>{whoWeAre.floatingLabel}</span>
-        </div>
+      {/* Zoomed-out interactive organisation image with hover details & click-to-view */}
+      <div className="mt-8 sm:mt-10">
+        <AboutShowcaseImage
+          src={siteImages.aboutIntro}
+          alt={`${organization.name} agricultural community`}
+          badgeLabel={whoWeAre.floatingLabel}
+          overlayPosition="top"
+        />
       </div>
 
-      {/* Vision and Mission overlap the image to save height */}
+      {/* Vision and Mission overlap the bottom edge of the image */}
       <Container>
-        <div ref={cardsRef} className="relative z-10 -mt-10 grid gap-4 sm:-mt-24 md:grid-cols-2 md:gap-5 lg:-mt-32">
+        <div ref={cardsRef} className="relative z-10 -mt-6 grid gap-4 sm:-mt-20 md:grid-cols-2 md:gap-5 lg:-mt-28">
           {panels.map(({ id, Icon, content, side, tone, accent }) => (
             <div
               key={id}

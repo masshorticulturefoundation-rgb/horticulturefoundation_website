@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sprout } from 'lucide-react';
 import type { Group } from '@/types';
 import { OptimizedImage } from '@/components/common/OptimizedImage';
 
@@ -18,7 +18,11 @@ export function GroupCard({ group }: GroupCardProps) {
         fallbackLabel={group.name}
       />
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-serif text-lg font-semibold text-forest-green">
+        <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-light-green/50 px-3 py-1 text-[11px] font-semibold text-forest-green">
+          <Sprout className="h-3 w-3 shrink-0 text-leaf-green" aria-hidden="true" />
+          Formed &amp; Organised by MHF
+        </span>
+        <h3 className="mt-2.5 font-serif text-lg font-semibold text-forest-green">
           {group.name}
         </h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-charcoal/80">

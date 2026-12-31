@@ -53,10 +53,10 @@ export function GroupsPage() {
     <>
       <SeoHead
         title="Community Groups"
-        description="Explore SHG, JLG, Farmers Club, and Women Horti Club community collectives."
+        description="SHG, JLG, Farmers Club, and Women Horti Club collectives formed and organised by Mass Horticulture Foundation."
       />
       <PageBanner
-        title="Our Community Groups"
+        title="Groups Formed & Organised by Mass Horticulture Foundation"
         backgroundImage={siteImages.groupsBanner}
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Groups' }]}
         marqueeItems={marqueeItems}
@@ -75,11 +75,15 @@ export function GroupsPage() {
               <div className="grid gap-10 lg:grid-cols-12">
                 <div className="self-start lg:sticky lg:top-28 lg:col-span-4">
                   <MotionReveal>
-                    <h2 className="font-serif text-3xl leading-tight font-semibold text-forest-green sm:text-5xl">
-                      Stronger together
+                    <p className="inline-flex items-center gap-1.5 rounded-full border border-forest-green/20 bg-white px-3.5 py-1 text-[11px] font-semibold tracking-[0.14em] text-forest-green uppercase">
+                      <Users className="h-3.5 w-3.5 text-leaf-green" aria-hidden="true" />
+                      Parent Organisation
+                    </p>
+                    <h2 className="mt-4 font-serif text-3xl leading-tight font-semibold text-forest-green sm:text-4xl lg:text-[2.6rem]">
+                      Led by Mass Horticulture Foundation
                     </h2>
-                    <p className="mt-3 max-w-sm text-sm leading-relaxed text-charcoal/75">
-                      Find the community group that fits you.
+                    <p className="mt-3 max-w-sm text-sm leading-relaxed text-charcoal/80">
+                      Every group listed here is directly formed, guided, and organised by Mass Horticulture Foundation to support local growers and families.
                     </p>
                   </MotionReveal>
 

@@ -27,7 +27,7 @@ export const siteImages: Record<SiteImageKey, string> = {
   aboutBanner:
     'https://res.cloudinary.com/j3473vc0/image/upload/v1798274898/about_banner.jpg',
   aboutIntro:
-    'https://res.cloudinary.com/j3473vc0/image/upload/v1798441061/IMG_20261228_114121.png',
+    'https://res.cloudinary.com/j3473vc0/image/upload/v1798701976/IMG_20261231_093757.png',
   aboutMission: '',
   aboutCommunity: '',
   projectsBanner:

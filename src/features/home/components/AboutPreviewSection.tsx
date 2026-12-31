@@ -1,11 +1,12 @@
 import { useRef, useState, type PointerEvent } from 'react';
 import { AnimatePresence, m, stagger, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react';
-import { ArrowRight, Eye, Sprout, Target } from 'lucide-react';
+import { ArrowRight, Eye, Target } from 'lucide-react';
 import { homeContent } from '@/data/home/home-content';
 import { aboutContent } from '@/data/about/about-content';
 import { organization } from '@/data/site/organization';
 import { siteImages } from '@/config/images';
 import { Container } from '@/components/layout/Container';
+import { AboutShowcaseImage } from '@/components/common/AboutShowcaseImage';
 import { MaskedImage } from '@/components/motion/MaskedImage';
 import { Button } from '@/components/ui/Button';
 import { EASE_EDITORIAL } from '@/lib/motion';
@@ -48,8 +49,7 @@ export function AboutPreviewSection() {
   const { scrollYProgress: pass } = useScroll({ target: imageRef, offset: ['start end', 'end start'] });
   const { scrollYProgress: path } = useScroll({ target: stagesRef, offset: ['start 0.95', 'end 0.65'] });
 
-  const scale = useTransform(pass, [0, 0.5, 1], [1.08, 1.02, 1]);
-  const floatY = useTransform(pass, [0, 1], [48, -40]);
+  const floatY = useTransform(pass, [0, 1], [32, -24]);
   const lineScale = useSpring(path, { stiffness: 120, damping: 30 });
 
   return (
@@ -104,28 +104,17 @@ export function AboutPreviewSection() {
         </div>
       </Container>
 
-      {/* Foundation image with GPU-composited scroll scale; second photo drifts over it */}
+      {/* Zoomed-out interactive organisation image with hover details & click-to-view */}
       <div ref={imageRef} className="relative mt-10">
-        <div className="relative h-[52svh] min-h-80 overflow-hidden lg:h-[82svh]">
-          <m.div style={reduce ? undefined : { scale }} className="absolute inset-0 will-change-transform">
-            <MaskedImage
-              src={siteImages.aboutIntro}
-              alt={`${organization.name} overview`}
-              aspectClassName="h-full"
-              className="h-full"
-              width={1400}
-              fallbackLabel={organization.name}
-            />
-          </m.div>
-        </div>
-        <p className="absolute top-4 left-1/2 flex w-max max-w-[85%] -translate-x-1/2 items-center gap-2 rounded-2xl border border-white/40 bg-dark-green/80 px-4 py-2 text-center text-xs font-medium text-white sm:text-sm">
-          <Sprout className="h-4 w-4 shrink-0 text-light-green" aria-hidden="true" />
-          <span>{aboutContent.whoWeAre.floatingLabel}</span>
-        </p>
+        <AboutShowcaseImage
+          src={siteImages.aboutIntro}
+          alt={`${organization.name} overview`}
+          badgeLabel={aboutContent.whoWeAre.floatingLabel}
+        />
         {secondaryPhoto && (
           <m.div
             style={reduce ? undefined : { y: floatY }}
-            className="absolute right-[6%] -bottom-10 hidden w-64 rotate-3 overflow-hidden rounded-2xl border-4 border-warm-ivory shadow-2xl transition-[rotate] duration-500 hover:rotate-0 md:block lg:w-80"
+            className="pointer-events-auto absolute right-[6%] -bottom-8 hidden w-56 rotate-3 overflow-hidden rounded-2xl border-4 border-warm-ivory shadow-2xl transition-[rotate] duration-500 hover:rotate-0 lg:block xl:w-64"
           >
             <MaskedImage
               src={secondaryPhoto}
@@ -140,7 +129,7 @@ export function AboutPreviewSection() {
       <Container>
         <div
           onPointerMove={spotlight}
-          className="relative z-10 -mt-8 rounded-[2rem] bg-dark-green bg-[radial-gradient(450px_circle_at_var(--x,100%)_var(--y,0%),rgba(132,190,90,0.25),transparent_65%)] p-6 text-white shadow-2xl sm:-mt-16 sm:p-10 md:max-w-2xl"
+          className="relative z-10 mt-8 rounded-[2rem] bg-dark-green bg-[radial-gradient(450px_circle_at_var(--x,100%)_var(--y,0%),rgba(132,190,90,0.25),transparent_65%)] p-6 text-white shadow-2xl sm:mt-10 sm:p-10 md:max-w-2xl"
         >
           <div role="tablist" aria-label="Vision and Mission" className="inline-flex flex-wrap rounded-full bg-white/10 p-1">
             {pillars.map(({ key, Icon, title }) => (

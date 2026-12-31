@@ -56,16 +56,16 @@ describe('HomePage', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders the featured project with Kutti Mulla tag linking to project detail', () => {
+  it('renders the featured project with Bush Jasmine tag linking to project detail', () => {
     render(
       <MemoryRouter>
         <HomePage />
       </MemoryRouter>,
     );
 
-    expect(screen.getByText('Kutti Mulla')).toBeInTheDocument();
+    expect(screen.getByText('Bush Jasmine')).toBeInTheDocument();
     const projectLink = screen.getByRole('link', {
-      name: /Kutti Mulla/i,
+      name: /Bush Jasmine/i,
     });
     expect(projectLink).toHaveAttribute(
       'href',

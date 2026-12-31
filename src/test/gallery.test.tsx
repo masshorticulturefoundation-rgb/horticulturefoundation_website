@@ -165,7 +165,7 @@ describe('GalleryPage & GroupGalleryPage', () => {
     );
 
     expect(
-      await screen.findByRole('heading', { name: /No Photographs Yet/i }),
+      await screen.findByRole('heading', { name: /Photos Coming Soon/i }),
     ).toBeInTheDocument();
   });
 

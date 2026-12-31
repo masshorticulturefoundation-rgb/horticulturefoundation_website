@@ -69,11 +69,11 @@ export function GalleryView({ tag, categoryLabel }: GalleryViewProps) {
           aria-hidden="true"
         />
         <h2 className="mt-4 font-serif text-xl font-semibold text-forest-green">
-          No Photographs Yet
+          Photos Coming Soon
         </h2>
-        <p className="mt-2 text-sm text-charcoal/80">
-          Photographs for {categoryLabel} will appear here once uploaded and
-          tagged in Cloudinary.
+        <p className="mt-2 text-sm leading-relaxed text-charcoal/80">
+          Photographs highlighting {categoryLabel} activities will be shared
+          here soon. Check back shortly to explore our latest moments.
         </p>
       </div>
     );

@@ -12,7 +12,7 @@ export const groups: Group[] = [
     slug: 'shg',
     name: 'SHG (Self Help Groups)',
     description:
-      'Community-based self-help collectives supporting shared savings, mutual aid, and horticultural livelihoods.',
+      'Self-help collectives formed and organised by Mass Horticulture Foundation to support shared savings, mutual aid, and horticultural livelihoods.',
     image: 'https://res.cloudinary.com/j3473vc0/image/upload/v1798453098/Shg_group.png',
     galleryTag: galleryTags.shg,
     isPublished: true,
@@ -22,7 +22,7 @@ export const groups: Group[] = [
     slug: 'jlg',
     name: 'JLG (Joint Liability Groups)',
     description:
-      'Small farmer collectives collaborating on cultivation, resource sharing, and sustainable farm practices.',
+      'Small farmer collectives formed and organised by Mass Horticulture Foundation for collaborative cultivation, resource sharing, and sustainable farming.',
     image: 'https://res.cloudinary.com/j3473vc0/image/upload/v1798453299/jlg_group.png',
     galleryTag: galleryTags.jlg,
     isPublished: true,
@@ -32,7 +32,7 @@ export const groups: Group[] = [
     slug: 'farmers-club',
     name: 'Farmers Club',
     description:
-      'Grassroots farmer networks focused on knowledge exchange, crop diversification, and agricultural training.',
+      'Grassroots farmer networks formed and organised by Mass Horticulture Foundation for knowledge exchange, crop diversification, and agricultural training.',
     image: 'https://res.cloudinary.com/j3473vc0/image/upload/v1798453609/Farmers_club.png',
     galleryTag: galleryTags.farmersClub,
     isPublished: true,
@@ -42,7 +42,7 @@ export const groups: Group[] = [
     slug: 'women-horti-club',
     name: 'Women Horti Club',
     description:
-      'Women-led horticultural groups fostering floriculture, kitchen gardening, and community leadership.',
+      'Women-led horticultural groups formed and organised by Mass Horticulture Foundation to foster floriculture, kitchen gardening, and community leadership.',
     image: 'https://res.cloudinary.com/j3473vc0/image/upload/v1798453821/women_horti.png',
     galleryTag: galleryTags.womenHortiClub,
     isPublished: true,
