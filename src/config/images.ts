@@ -23,7 +23,7 @@ export interface HeroSlide {
 export const siteImages: Record<SiteImageKey, string> = {
   logo: 'https://res.cloudinary.com/j3473vc0/image/upload/v1798259854/logo.png',
   homeHero:
-    'https://res.cloudinary.com/j3473vc0/image/upload/v1798260443/Duck-ai-image-2026-12-26-04-42.jpg',
+    'https://res.cloudinary.com/j3473vc0/image/upload/v1798260866/pexels-nanamusic-31665672.jpg',
   aboutBanner:
     'https://res.cloudinary.com/j3473vc0/image/upload/v1798274898/about_banner.jpg',
   aboutIntro:
@@ -52,7 +52,7 @@ export const homeHeroSlides: HeroSlide[] = [
     alt: 'Horticulture cultivation and green fields',
   },
   {
-    src: 'https://res.cloudinary.com/j3473vc0/image/upload/v1798260862/pexels-greta-hoffman-7728646.jpg',
+    src: 'https://res.cloudinary.com/j3473vc0/image/upload/v1798717442/pexels-angelacavina-2919857w5.jpg',
     alt: 'Sustainable farming and floriculture',
   },
 ];
