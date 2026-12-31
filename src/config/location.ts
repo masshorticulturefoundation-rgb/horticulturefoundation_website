@@ -8,10 +8,10 @@ import type { OrganizationLocation } from '@/types';
 export const organizationLocation: OrganizationLocation = {
   organizationName: 'Mass Horticulture Foundation',
   address:
-    'Building No. 5/840, Ward 5, Thirupalur, Puthiyankam, Alathur Grama Panchayat, Alathur Taluk, Palakkad District, Kerala – 678541, India',
+    'Building No. 5/840, Thirupalur, Puthiyankam, Alathur Grama Panchayat, Alathur Taluk, Palakkad District, Kerala – 678541, India',
   addressLines: [
     'Mass Horticulture Foundation',
-    'Building No. 5/840, Ward 5, Thirupalur',
+    'Building No. 5/840, Thirupalur',
     'Puthiyankam, Alathur Grama Panchayat',
     'Alathur Taluk, Palakkad District',
     'Kerala – 678541, India',
