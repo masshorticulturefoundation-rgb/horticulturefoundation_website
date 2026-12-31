@@ -334,7 +334,7 @@ export function ProjectDetailPage() {
         { id: 'sell', label: 'Sell' },
         { id: 'income', label: 'Income' },
         { id: 'faq', label: 'FAQ' },
-        { id: 'contact-sasco', label: 'Contact' },
+        { id: 'contact-project', label: 'Contact' },
       ]
     : [
         { id: 'overview', label: 'Story', show: true },
@@ -373,7 +373,7 @@ export function ProjectDetailPage() {
           <CultivationStages project={project} brochure={brochure} />
           <HarvestingSection brochure={brochure} />
           <MarketingProcess brochure={brochure} />
-          <IncomeBreakdown brochure={brochure} />
+          <IncomeBreakdown project={project} brochure={brochure} />
           <ProjectBenefits brochure={brochure} />
           {impact}
           {photos}

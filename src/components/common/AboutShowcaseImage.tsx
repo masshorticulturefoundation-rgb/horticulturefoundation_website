@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Expand, MapPin, ShieldCheck, Sprout, X } from 'lucide-react';
+import { Building2, Expand, MapPin, ShieldCheck, Sprout, X } from 'lucide-react';
 import { organization } from '@/data/site/organization';
 import { organizationLocation } from '@/config/location';
 import {
@@ -44,6 +44,7 @@ export function AboutShowcaseImage({
   const showFallback = !src.trim() || hasError;
 
   const shortLocation = 'Thirupalur, Alathur, Palakkad, Kerala';
+  const officeLabel = 'Registered Co-operative Office';
   const hasRegNumber = Boolean(organization.registrationNumber?.trim());
 
   useEffect(() => {
@@ -80,13 +81,17 @@ export function AboutShowcaseImage({
               <p className="truncate font-serif text-sm font-semibold text-white">
                 {organization.name}
               </p>
+              <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-light-green">
+                <Building2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+                {officeLabel}
+              </p>
               {hasRegNumber && organization.registrationNumber ? (
                 <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-light-green">
                   <ShieldCheck className="h-3 w-3 shrink-0" aria-hidden="true" />
                   {organization.registrationNumber}
                 </p>
               ) : (
-                <p className="mt-0.5 inline-flex items-center gap-1 truncate text-[11px] text-warm-ivory/75">
+                <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-warm-ivory/75">
                   <MapPin className="h-3 w-3 shrink-0 text-light-green" aria-hidden="true" />
                   {shortLocation}
                 </p>
@@ -175,6 +180,10 @@ export function AboutShowcaseImage({
                     {organization.name}
                   </h3>
                   <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1.5 text-sm text-warm-ivory/90">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-light-green">
+                      <Building2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      {officeLabel}
+                    </span>
                     {hasRegNumber && organization.registrationNumber && (
                       <span className="inline-flex items-center gap-1.5 font-medium text-light-green">
                         <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -204,13 +213,17 @@ export function AboutShowcaseImage({
               <p className="truncate font-serif text-sm font-semibold text-white">
                 {organization.name}
               </p>
+              <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-light-green">
+                <Building2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+                {officeLabel}
+              </p>
               {hasRegNumber && organization.registrationNumber ? (
                 <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-light-green">
                   <ShieldCheck className="h-3 w-3 shrink-0" aria-hidden="true" />
                   {organization.registrationNumber}
                 </p>
               ) : (
-                <p className="mt-0.5 inline-flex items-center gap-1 truncate text-[11px] text-warm-ivory/75">
+                <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-warm-ivory/75">
                   <MapPin className="h-3 w-3 shrink-0 text-light-green" aria-hidden="true" />
                   {shortLocation}
                 </p>
@@ -286,6 +299,10 @@ export function AboutShowcaseImage({
                 event.stopPropagation();
               }}
             >
+              <span className="inline-flex items-center gap-1.5 font-medium text-light-green">
+                <Building2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {officeLabel}
+              </span>
               {hasRegNumber && organization.registrationNumber && (
                 <span className="inline-flex items-center gap-1.5 font-medium text-light-green">
                   <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />

@@ -27,7 +27,7 @@ describe('HomePage', () => {
       screen.getByRole('heading', { name: /About Our Foundation/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: /Our Community Groups/i }),
+      screen.getByRole('heading', { name: /Groups Formed by Us/i }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: 'SHG (Self Help Groups)' }),

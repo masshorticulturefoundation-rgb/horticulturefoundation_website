@@ -338,6 +338,7 @@ export interface Project {
   activitiesBannerImage?: string;
   activitiesImage?: string;
   supportImage?: string;
+  incomeImage?: string;
   videoUrl?: string;
   isPublished: boolean;
   featured?: boolean;

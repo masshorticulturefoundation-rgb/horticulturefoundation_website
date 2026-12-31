@@ -79,10 +79,9 @@ export const homeContent: HomeContent = {
       'Verified project details are being finalized and will be published here soon.',
   },
   communityPreview: {
-    eyebrow: 'Organised by Mass Horticulture Foundation',
-    title: 'Groups Formed & Organised by Us',
-    subtitle:
-      'Self-help, joint liability, farmers, and women’s horticulture groups led and coordinated by Mass Horticulture Foundation.',
+    eyebrow: 'Formed by Mass Horticulture Foundation',
+    title: 'Groups Formed by Us',
+    subtitle: 'These community groups are formed by Mass Horticulture Foundation.',
     ctaLabel: 'View All Groups',
     ctaTo: '/groups',
   },

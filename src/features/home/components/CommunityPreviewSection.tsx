@@ -1,151 +1,169 @@
-import { useRef, useState } from 'react';
-import { m, useInView, useReducedMotion } from 'motion/react';
-import { ArrowRight, Pause, Play, Plus } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { m, useReducedMotion } from 'motion/react';
+import { ArrowRight, Sprout, Users } from 'lucide-react';
 import { groups } from '@/data/groups/groups';
 import { homeContent } from '@/data/home/home-content';
+import { organization } from '@/data/site/organization';
 import { Container } from '@/components/layout/Container';
 import { MotionReveal } from '@/components/motion/MotionReveal';
+import { OptimizedImage } from '@/components/common/OptimizedImage';
 import { Button } from '@/components/ui/Button';
-import { GroupCard } from '@/features/groups/components/GroupCard';
 import { EASE_EDITORIAL, VIEWPORT_ONCE } from '@/lib/motion';
+import { cn } from '@/utils/cn';
 
 export function CommunityPreviewSection() {
   const { communityPreview } = homeContent;
   const publishedGroups = groups.filter((group) => group.isPublished);
-  const [activeId, setActiveId] = useState(publishedGroups[0]?.id);
-  const active = publishedGroups.find((group) => group.id === activeId) ?? publishedGroups[0];
   const reduce = useReducedMotion();
-  const showcaseRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(showcaseRef, { amount: 0.25 });
-  const [hovering, setHovering] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [stopped, setStopped] = useState(false);
-  const playing = inView && !hovering && !focused && !stopped && !reduce && publishedGroups.length > 1;
 
-  const showNext = () => {
-    const index = publishedGroups.findIndex((group) => group.id === active?.id);
-    setActiveId(publishedGroups[(index + 1) % publishedGroups.length]?.id);
-  };
+  if (publishedGroups.length === 0) return null;
 
   return (
-    <section className="bg-warm-ivory py-16 sm:py-24">
+    <section
+      id="community-groups"
+      className="bg-warm-ivory py-16 sm:py-24"
+    >
       <Container>
-        {/* Editorial header: title left, text and button right */}
-        <MotionReveal className="grid gap-5 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="text-xs font-semibold tracking-[0.2em] text-leaf-green uppercase">{communityPreview.eyebrow}</p>
-            <h2 className="mt-3 font-serif text-3xl leading-tight font-semibold text-forest-green sm:text-5xl">
-              {communityPreview.title}
-            </h2>
-          </div>
-          <div className="lg:col-span-5">
-            <p className="text-base leading-relaxed text-charcoal/75">{communityPreview.subtitle}</p>
-            <div className="mt-5">
-              <Button as="link" to={communityPreview.ctaTo} variant="secondary" size="md">
-                {communityPreview.ctaLabel}
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-              </Button>
-            </div>
-          </div>
-        </MotionReveal>
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          {/* Sticky Editorial Header */}
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <MotionReveal>
+              <p className="inline-flex items-center gap-1.5 rounded-full border border-forest-green/20 bg-white px-3.5 py-1 text-[11px] font-semibold tracking-[0.14em] text-forest-green uppercase">
+                <Users className="h-3.5 w-3.5 text-leaf-green" aria-hidden="true" />
+                {communityPreview.eyebrow}
+              </p>
+              <h2 className="mt-4 font-serif text-3xl leading-tight font-semibold text-forest-green sm:text-4xl lg:text-5xl">
+                {communityPreview.title}
+              </h2>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-charcoal/75 sm:text-base">
+                {communityPreview.subtitle}
+              </p>
 
-        <div
-          ref={showcaseRef}
-          onPointerEnter={(e) => e.pointerType === 'mouse' && setHovering(true)}
-          onPointerLeave={() => setHovering(false)}
-          onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
-          onBlur={() => setFocused(false)}
-          className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-12"
-        >
-          {/* Large index of groups */}
-          <ul className="lg:col-span-7">
-            {publishedGroups.map((group, index) => {
-              const selected = group.id === active?.id;
-              return (
-                <m.li
-                  key={group.id}
-                  initial={reduce ? false : { opacity: 0, y: 32 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={VIEWPORT_ONCE}
-                  transition={{ duration: 0.6, delay: index * 0.08, ease: EASE_EDITORIAL }}
-                  className="relative border-b border-natural-beige"
+              <div className="mt-7">
+                <Button
+                  as="link"
+                  to={communityPreview.ctaTo}
+                  variant="secondary"
+                  size="md"
                 >
-                  <button
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => setActiveId(group.id)}
-                    onMouseEnter={() => setActiveId(group.id)}
-                    onFocus={() => setActiveId(group.id)}
-                    className="group flex w-full cursor-pointer items-center gap-4 py-4 text-left focus-visible:outline-2 focus-visible:outline-forest-green sm:py-7"
-                  >
-                    <span className="w-8 text-sm text-charcoal/50">{String(index + 1).padStart(2, '0')}</span>
-                    <span
-                      className={`flex-1 font-serif text-2xl font-semibold transition-all duration-500 motion-reduce:transition-none sm:text-4xl ${
-                        selected ? 'translate-x-2 text-forest-green' : 'text-charcoal/40 group-hover:text-forest-green'
-                      }`}
-                    >
-                      {group.name}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ${
-                        selected ? 'rotate-45 border-dark-green bg-dark-green text-white' : 'border-natural-beige text-forest-green'
-                      }`}
-                    >
-                      <Plus className="h-5 w-5" />
-                    </span>
-                  </button>
+                  {communityPreview.ctaLabel}
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Button>
+              </div>
+            </MotionReveal>
+          </div>
 
-                  {/* Timer line: when it fills, the next group appears */}
-                  {selected && (
-                    <m.span
-                      key={playing ? 'playing' : 'paused'}
-                      aria-hidden="true"
-                      initial={{ scaleX: playing ? 0 : 1 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{ duration: playing ? 4.5 : 0, ease: 'linear' }}
-                      onAnimationComplete={() => playing && showNext()}
-                      className="absolute -bottom-px left-0 h-0.5 w-full origin-left bg-forest-green"
-                    />
-                  )}
-                </m.li>
+          {/* Stacking Cards on Scroll */}
+          <ol className="lg:col-span-7">
+            {publishedGroups.map((group, index) => {
+              const isDark = index % 2 === 1;
+              return (
+                <li
+                  key={group.id}
+                  style={{
+                    top: `calc(6.5rem + ${String(index * 1.25)}rem)`,
+                  }}
+                  className="sticky mb-6 last:mb-0"
+                >
+                  <m.article
+                    initial={reduce ? false : { opacity: 0, y: 36, scale: 0.97 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={VIEWPORT_ONCE}
+                    transition={{
+                      duration: 0.6,
+                      ease: EASE_EDITORIAL,
+                    }}
+                    className={cn(
+                      'group overflow-hidden rounded-[2rem] shadow-[0_-12px_36px_-18px_rgba(18,61,37,0.35)] transition-shadow duration-500 hover:shadow-2xl',
+                      isDark
+                        ? 'bg-dark-green text-white'
+                        : 'border border-natural-beige/80 bg-white text-forest-green',
+                    )}
+                  >
+                    <div className="grid grid-cols-1 sm:grid-cols-12">
+                      {/* Image */}
+                      <div className="relative overflow-hidden sm:col-span-5">
+                        <OptimizedImage
+                          src={group.image}
+                          alt={`${group.name} — formed by ${organization.name}`}
+                          aspectClassName="aspect-[16/10] sm:aspect-auto sm:h-full sm:min-h-60"
+                          imgClassName="transition-transform duration-700 ease-out group-hover:scale-105"
+                          width={720}
+                          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 42vw, 100vw"
+                          fallbackLabel={group.name}
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="absolute top-3 left-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-dark-green/80 font-serif text-xs font-semibold text-light-green backdrop-blur-sm"
+                        >
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                      </div>
+
+                      {/* Minimal Content */}
+                      <div className="flex flex-col justify-between p-6 sm:col-span-7 sm:p-8">
+                        <div>
+                          <span
+                            className={cn(
+                              'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold',
+                              isDark
+                                ? 'bg-white/10 text-light-green'
+                                : 'bg-light-green/55 text-forest-green',
+                            )}
+                          >
+                            <Sprout
+                              className="h-3 w-3 shrink-0"
+                              aria-hidden="true"
+                            />
+                            Formed by {organization.shortName}
+                          </span>
+
+                          <h3
+                            className={cn(
+                              'mt-4 font-serif text-2xl leading-snug font-semibold sm:text-3xl',
+                              isDark ? 'text-white' : 'text-forest-green',
+                            )}
+                          >
+                            {group.name}
+                          </h3>
+
+                          <p
+                            className={cn(
+                              'mt-2 text-sm',
+                              isDark ? 'text-warm-ivory/75' : 'text-charcoal/70',
+                            )}
+                          >
+                            Formed by {organization.name}.
+                          </p>
+                        </div>
+
+                        <div className="mt-7">
+                          <Link
+                            to={`/gallery/groups/${group.slug}`}
+                            className={cn(
+                              'inline-flex items-center gap-2 text-sm font-semibold transition-colors',
+                              isDark
+                                ? 'text-light-green hover:text-white'
+                                : 'text-forest-green hover:text-dark-green',
+                            )}
+                          >
+                            <span>View Gallery</span>
+                            <ArrowRight
+                              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </m.article>
+                </li>
               );
             })}
-          </ul>
-
-          {/* Preview: cards share one cell, so the height never jumps */}
-          <div className="order-first lg:order-none lg:col-span-5">
-            <div className="mx-auto grid max-w-md lg:sticky lg:top-28">
-              {publishedGroups.map((group) => {
-                const selected = group.id === active?.id;
-                return (
-                  <m.div
-                    key={group.id}
-                    initial={false}
-                    animate={
-                      selected
-                        ? { opacity: 1, y: 0, scale: 1, visibility: 'visible' }
-                        : { opacity: 0, y: reduce ? 0 : 28, scale: reduce ? 1 : 0.95, transitionEnd: { visibility: 'hidden' } }
-                    }
-                    transition={{ duration: reduce ? 0 : 0.7, ease: EASE_EDITORIAL }}
-                    className="col-start-1 row-start-1 [&>*]:h-full"
-                  >
-                    <GroupCard group={group} />
-                  </m.div>
-                );
-              })}
-            </div>
-            {!reduce && publishedGroups.length > 1 && (
-              <button
-                type="button"
-                onClick={() => setStopped((value) => !value)}
-                className="mx-auto mt-4 flex cursor-pointer items-center gap-2 text-xs font-medium text-forest-green"
-              >
-                {stopped ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
-                {stopped ? 'Play' : 'Pause'}
-              </button>
-            )}
-          </div>
+          </ol>
         </div>
       </Container>
     </section>

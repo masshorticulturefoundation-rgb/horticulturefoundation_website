@@ -13,7 +13,7 @@ export const projects: Project[] = [
     title: 'Integrated Floriculture Cultivation Development Project',
 
     description:
-      'An integrated Hybrid Bush Jasmine (Gundumalli Jasmine) cultivation initiative across Palakkad District by SASCO Floricultural Vision, designed to create additional income opportunities for homemakers and local households through planting material support, practical cultivation training, regular field monitoring, organised flower collection and direct marketing assistance.',
+      'An integrated Hybrid Bush Jasmine (Gundumalli Jasmine) cultivation initiative across Palakkad District by Mass Horticulture Foundation, designed to create additional income opportunities for homemakers and local households through planting material support, practical cultivation training, regular field monitoring, organised flower collection and direct marketing assistance.',
 
     image:
       'https://res.cloudinary.com/j3473vc0/image/upload/v1798690837/Gemini_Generated_Image_1.png',
@@ -26,6 +26,9 @@ export const projects: Project[] = [
 
     supportImage:
       'https://res.cloudinary.com/j3473vc0/image/upload/v1798703339/Gemini_Generated_Image.png',
+
+    // Add Cloudinary URL here for the Income, Costs and Profit cover image
+    incomeImage: 'https://res.cloudinary.com/j3473vc0/image/upload/v1798725331/Gemini_Generated_Image_1.png',
 
     isPublished: true,
     featured: true,
@@ -41,7 +44,7 @@ export const projects: Project[] = [
 
     // PROJECT OVERVIEW
     overview: [
-      'The Integrated Floriculture Cultivation Development Project is an initiative of SASCO Floricultural Vision that promotes household-level Hybrid Bush Jasmine cultivation as an additional source of income for homemakers and local families.',
+      'The Integrated Floriculture Cultivation Development Project is an initiative of Mass Horticulture Foundation that promotes household-level Hybrid Bush Jasmine cultivation as an additional source of income for homemakers and local families.',
 
       'The project focuses on organised jasmine cultivation by providing selected participants with rooted jasmine cuttings, practical planting instructions, cultivation training and ongoing technical guidance.',
 
@@ -194,7 +197,7 @@ export const projects: Project[] = [
       'https://res.cloudinary.com/j3473vc0/image/upload/v1798690837/Gemini_Generated_Image_1.png',
     ],
 
-    // COMPLETE BROCHURE-BASED STRUCTURED DATA (SASCO Floricultural Vision)
+    // COMPLETE BROCHURE-BASED STRUCTURED DATA (Mass Horticulture Foundation)
     brochure: {
       projectIdentity: {
         projectName:
@@ -214,9 +217,9 @@ export const projects: Project[] = [
       },
 
       organisation: {
-        name: 'SASCO Floricultural Vision',
+        name: 'Mass Horticulture Foundation',
         addressLines: [
-          'SASCO Floricultural Vision',
+          'Mass Horticulture Foundation',
           'Arogyamatha Junction, Kottathara',
           'Attappadi, Kottathara P.O.',
           'Palakkad District, Kerala – 678581',
@@ -224,7 +227,7 @@ export const projects: Project[] = [
         fullAddress:
           'Arogyamatha Junction, Kottathara, Attappadi, Kottathara P.O., PIN 678581, Palakkad District, Kerala.',
         phone: '8921192156',
-        coordinatorRoleLabel: 'Chief Project Coordinator (SASCO Floricultural Vision)',
+        coordinatorRoleLabel: 'Chief Project Coordinator (Mass Horticulture Foundation)',
       },
 
       overview: {
@@ -253,7 +256,7 @@ export const projects: Project[] = [
         {
           label: 'Registration Fee',
           value: '₹200',
-          note: 'Confirm fee terms with SASCO',
+          note: 'Confirm fee terms with Mass Horticulture Foundation',
           iconName: 'indian-rupee',
         },
         {
@@ -334,7 +337,7 @@ export const projects: Project[] = [
           'Weddings, religious & cultural occasions',
         ],
         unverifiedMarketFigureReference:
-          'The brochure appears to refer to a large market opportunity or market value in the range of ₹30–40 crore. Exact wording, geographical coverage, period and meaning cannot be confidently verified from the photograph and must be verified with SASCO before public presentation as a confirmed figure.',
+          'The brochure appears to refer to a large market opportunity or market value in the range of ₹30–40 crore. Exact wording, geographical coverage, period and meaning cannot be confidently verified from the photograph and must be verified with Mass Horticulture Foundation before public presentation as a confirmed figure.',
       },
 
       landRequirements: {
@@ -357,9 +360,9 @@ export const projects: Project[] = [
         amountNote:
           'Registration fee. Please confirm whether it is a one-time fee and whether any other charges apply.',
         description:
-          'Interested households or farmers can contact SASCO Floricultural Vision, understand the project requirements, confirm that their land and water facilities are suitable, and complete the registration process.',
+          'Interested households or farmers can contact Mass Horticulture Foundation, understand the project requirements, confirm that their land and water facilities are suitable, and complete the registration process.',
         steps: [
-          'Contact SASCO Floricultural Vision to ask about current project availability and terms.',
+          'Contact Mass Horticulture Foundation to ask about current project availability and terms.',
           'Review land, sunlight, and water requirements for the 5-cent plot model.',
           'Confirm eligibility, documents, and applicable registration details.',
           'Complete registration (₹200 fee) to begin participation.',
@@ -367,14 +370,14 @@ export const projects: Project[] = [
       },
 
       organisationSupport: {
-        heading: 'How SASCO Supports You',
+        heading: 'How Mass Horticulture Foundation Supports You',
         intro:
-          'SASCO outlines structured support for participating growers — from planting materials and guidance through field monitoring and marketing.',
+          'Mass Horticulture Foundation outlines structured support for participating growers — from planting materials and guidance through field monitoring and marketing.',
         items: [
           {
             title: 'Planting Material Support',
             description:
-              'Provides 200 Hybrid Bush Jasmine plants with grow bags for the 5-cent cultivation model (confirm supply terms and cost directly with SASCO).',
+              'Provides 200 Hybrid Bush Jasmine plants with grow bags for the 5-cent cultivation model (confirm supply terms and cost directly with Mass Horticulture Foundation).',
             iconName: 'sprout',
           },
           {
@@ -425,13 +428,13 @@ export const projects: Project[] = [
           'Coordinate with the local collection point or project representative.',
         ],
         costAllocationNote:
-          'Please confirm directly with SASCO who bears the costs for land preparation, water, fertiliser, labour, harvesting, packing, and transport.',
+          'Please confirm directly with Mass Horticulture Foundation who bears the costs for land preparation, water, fertiliser, labour, harvesting, packing, and transport.',
       },
 
       cultivationStages: {
         heading: 'How to Grow and Care for Jasmine',
         intro:
-          'A simple step-by-step cultivation overview. Exact technical quantities and schedules should be confirmed with SASCO’s field team.',
+          'A simple step-by-step cultivation overview. Exact technical quantities and schedules should be confirmed with Mass Horticulture Foundation’s field team.',
         stages: [
           {
             code: 'A',
@@ -475,7 +478,7 @@ export const projects: Project[] = [
           },
         ],
         technicalNote:
-          'Note: Exact fertiliser quantities, irrigation schedules, pruning dates, and pest-control prescriptions are not listed here. Follow instructions confirmed by SASCO’s technical team.',
+          'Note: Exact fertiliser quantities, irrigation schedules, pruning dates, and pest-control prescriptions are not listed here. Follow instructions confirmed by Mass Horticulture Foundation’s technical team.',
       },
 
       harvesting: {
@@ -499,14 +502,14 @@ export const projects: Project[] = [
           'The project refers to organised local collection arrangements / collection centres where harvested jasmine buds are collected from participating growers.',
         marketingHeading: 'Where Your Flowers Go',
         marketingDescription:
-          'SASCO supports the marketing of harvested jasmine flowers for participating growers.',
+          'Mass Horticulture Foundation supports the marketing of harvested jasmine flowers for participating growers.',
         marketRouteReference:
-          'Market route references Coimbatore and surrounding flower markets (confirm current destination directly with SASCO).',
+          'Market route references Coimbatore and surrounding flower markets (confirm current destination directly with Mass Horticulture Foundation).',
         paymentHeading: 'How Payments Work',
         paymentDescription:
           'Participating growers receive payment for flowers supplied according to the applicable purchase and payment terms.',
         paymentCycleReference:
-          'Weekly payment cycle is outlined (confirm exact schedule, method, and any deductions with SASCO).',
+          'Weekly payment cycle is outlined (confirm exact schedule, method, and any deductions with Mass Horticulture Foundation).',
         processSteps: [
           {
             title: 'Harvest',
@@ -619,7 +622,7 @@ export const projects: Project[] = [
           },
         ],
         eligibilityNote:
-          'Participation suitability depends on land, water, time, local project availability, and SASCO’s eligibility requirements.',
+          'Participation suitability depends on land, water, time, local project availability, and Mass Horticulture Foundation’s eligibility requirements.',
       },
 
       benefitsAndObjectives: {
@@ -641,17 +644,17 @@ export const projects: Project[] = [
         {
           question: 'How much land and how many plants are required?',
           answer:
-            'The standard model specifies a 5-cent plot with 200 Hybrid Bush Jasmine plants supplied with grow bags. Please confirm spacing, layout, and minimum plot size with SASCO before planting.',
+            'The standard model specifies a 5-cent plot with 200 Hybrid Bush Jasmine plants supplied with grow bags. Please confirm spacing, layout, and minimum plot size with Mass Horticulture Foundation before planting.',
         },
         {
           question: 'What is the ₹200 registration fee?',
           answer:
-            'The registration fee listed is ₹200. Confirm directly with SASCO whether this is a one-time fee, whether it is refundable, and whether any additional charges apply.',
+            'The registration fee listed is ₹200. Confirm directly with Mass Horticulture Foundation whether this is a one-time fee, whether it is refundable, and whether any additional charges apply.',
         },
         {
           question: 'Are the 200 jasmine plants with grow bags free of cost?',
           answer:
-            'The project outlines support for 200 plants with grow bags. Please verify directly with SASCO whether they are free, subsidised, or included in the registration fee.',
+            'The project outlines support for 200 plants with grow bags. Please verify directly with Mass Horticulture Foundation whether they are free, subsidised, or included in the registration fee.',
         },
         {
           question: 'Is ₹500 per day guaranteed profit?',
@@ -671,13 +674,13 @@ export const projects: Project[] = [
         {
           question: 'How are flowers collected, marketed, and paid for?',
           answer:
-            'The project outlines local collection centres, marketing support referencing the Coimbatore market route, weighing and recording, and a weekly payment arrangement. Confirm current purchase terms, deductions, and payment method with SASCO.',
+            'The project outlines local collection centres, marketing support referencing the Coimbatore market route, weighing and recording, and a weekly payment arrangement. Confirm current purchase terms, deductions, and payment method with Mass Horticulture Foundation.',
         },
       ],
 
       disclaimer: {
         heading: 'Important Notice & Disclaimer',
-        text: 'Project participation, planting material, technical support, flower procurement, market prices and payment arrangements are subject to the terms confirmed by SASCO Floricultural Vision. Flower prices and production vary according to season, quality, supply, demand and cultivation conditions. Income examples are estimates only and are not guaranteed returns.',
+        text: 'Project participation, planting material, technical support, flower procurement, market prices and payment arrangements are subject to the terms confirmed by Mass Horticulture Foundation. Flower prices and production vary according to season, quality, supply, demand and cultivation conditions. Income examples are estimates only and are not guaranteed returns.',
       },
 
       // INTERNAL ONLY — DO NOT RENDER ON THE PUBLIC WEBSITE
@@ -686,7 +689,7 @@ export const projects: Project[] = [
         '2. Confirm whether the 200 jasmine plants with grow bags are supplied free of cost, subsidised, or included in registration.',
         '3. Confirm whether 5 cents is the minimum required area or standard model plot, and whether paths/drainage are included.',
         '4. Confirm recommended plant spacing and layout for 200 plants with grow bags.',
-        '5. Confirm whether SASCO provides fertiliser, organic manure, or irrigation/drip equipment.',
+        '5. Confirm whether Mass Horticulture Foundation provides fertiliser, organic manure, or irrigation/drip equipment.',
         '6. Confirm who bears land preparation, labour, harvesting, packing, and transport expenses.',
         '7. Confirm exact plant replacement policy (eligibility, time limit, maximum count).',
         '8. Confirm expected time from planting to first commercial harvest (under what conditions ~3 months applies).',
@@ -695,7 +698,7 @@ export const projects: Project[] = [
         '11. Confirm whether ₹500/day means gross sales or net income, and whether it is an objective or estimate.',
         '12. Confirm source and time period for the ₹800–₹3,000/kg price range.',
         '13. Verify exact wording, geographical coverage, period, and meaning of the ₹30–40 crore market reference.',
-        '14. Confirm whether SASCO buys all flowers harvested by participants or subject to demand/quality.',
+        '14. Confirm whether Mass Horticulture Foundation buys all flowers harvested by participants or subject to demand/quality.',
         '15. Confirm how the farmer’s purchase price is fixed (daily market rate vs pre-agreed) and any quality grades/deductions.',
         '16. Confirm collection centre locations, daily operating hours, and cut-off times.',
         '17. Confirm who pays for transport and packing.',

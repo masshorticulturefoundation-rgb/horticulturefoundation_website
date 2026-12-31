@@ -23,7 +23,7 @@ export function MainLayout() {
 
       <Navbar />
 
-      <main id="main-content" className="flex-1 pt-20">
+      <main id="main-content" className="min-h-[calc(100svh-5rem)] flex-1 pt-20">
         <Outlet />
       </main>
 

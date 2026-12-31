@@ -1,20 +1,27 @@
 import { useState } from 'react';
 import {
   ArrowRight,
+  BadgeIndianRupee,
   Banknote,
   Calculator,
   CheckCircle2,
   ChevronDown,
+  Coins,
+  HandCoins,
   Info,
   MapPin,
   Phone,
+  Receipt,
   ShieldAlert,
   Store,
+  TrendingUp,
   Truck,
   Users,
 } from 'lucide-react';
-import type { BrochureProjectDetails } from '@/types';
+import type { BrochureProjectDetails, Project } from '@/types';
 import { Container } from '@/components/layout/Container';
+import { MaskedImage } from '@/components/motion/MaskedImage';
+import { ParallaxImage } from '@/components/motion/ParallaxImage';
 import { MotionReveal } from '@/components/motion/MotionReveal';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/utils/cn';
@@ -119,8 +126,10 @@ export function MarketingProcess({
 }
 
 export function IncomeBreakdown({
+  project,
   brochure,
 }: {
+  project: Project;
   brochure: BrochureProjectDetails;
 }) {
   const { income } = brochure;
@@ -131,41 +140,93 @@ export function IncomeBreakdown({
       className="scroll-mt-24 border-t border-natural-beige/60 bg-warm-ivory py-14 sm:py-20"
     >
       <Container>
+        {/* Cinematic cover image banner with overlay heading (matching Growing Support. Lasting Outcomes.) */}
         <MotionReveal>
-          <p className="text-xs font-semibold tracking-[0.18em] text-leaf-green uppercase">
-            Financial Overview
-          </p>
-          <h2 className="mt-1.5 font-serif text-3xl font-semibold text-forest-green sm:text-4xl">
-            {income.heading}
-          </h2>
+          <div className="relative overflow-hidden rounded-[2rem] bg-dark-green shadow-lg">
+            <ParallaxImage
+              className="h-64 w-full sm:h-80 lg:h-[26rem]"
+              offset={26}
+            >
+              <MaskedImage
+                src={project.incomeImage}
+                alt={`${project.title} — ${income.heading}`}
+                aspectClassName="h-64 sm:h-80 lg:h-[26rem]"
+                width={1400}
+                sizes="100vw"
+                fallbackLabel={income.heading}
+              />
+            </ParallaxImage>
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark-green/85 via-dark-green/25 to-transparent"
+            />
+
+            <div className="absolute inset-x-0 bottom-0 flex flex-col justify-between gap-3 p-6 text-white sm:flex-row sm:items-end sm:p-9 lg:p-11">
+              <div className="max-w-xl">
+                <p className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-dark-green/50 px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-light-green uppercase backdrop-blur-xs">
+                  <HandCoins className="h-3.5 w-3.5" aria-hidden="true" />
+                  Financial Overview
+                </p>
+                <h2 className="mt-3 font-serif text-2xl leading-tight font-semibold text-white sm:text-3xl lg:text-4xl">
+                  {income.heading}
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-warm-ivory/90 sm:text-sm">
+                <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 backdrop-blur-xs">
+                  {income.dailyObjectiveValue} Objective
+                </span>
+                <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 backdrop-blur-xs">
+                  {income.priceRangeValue}
+                </span>
+              </div>
+            </div>
+          </div>
         </MotionReveal>
 
         <div className="mt-7 grid gap-5 lg:grid-cols-2">
           <MotionReveal>
-            <div className="h-full rounded-2xl border border-forest-green/20 bg-white p-6 shadow-xs sm:p-7">
-              <p className="text-xs font-semibold tracking-[0.14em] text-leaf-green uppercase">
-                Stated Objective
-              </p>
-              <p className="mt-2 font-serif text-3xl font-semibold text-dark-green sm:text-4xl">
-                {income.dailyObjectiveValue}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-charcoal/80">
-                {income.dailyObjectiveNote}
-              </p>
+            <div className="flex h-full items-start gap-4 rounded-2xl border border-forest-green/20 bg-white p-6 shadow-xs sm:p-7">
+              <span
+                className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-light-green/55 text-forest-green ring-1 ring-forest-green/10"
+                aria-hidden="true"
+              >
+                <HandCoins className="h-7 w-7" />
+              </span>
+              <div>
+                <p className="text-xs font-semibold tracking-[0.14em] text-leaf-green uppercase">
+                  Stated Objective
+                </p>
+                <p className="mt-1.5 font-serif text-3xl font-semibold text-dark-green sm:text-4xl">
+                  {income.dailyObjectiveValue}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-charcoal/80">
+                  {income.dailyObjectiveNote}
+                </p>
+              </div>
             </div>
           </MotionReveal>
 
           <MotionReveal delay={0.08}>
-            <div className="h-full rounded-2xl border border-natural-beige/80 bg-white p-6 shadow-xs sm:p-7">
-              <p className="text-xs font-semibold tracking-[0.14em] text-leaf-green uppercase">
-                Indicative Market Range
-              </p>
-              <p className="mt-2 font-serif text-3xl font-semibold text-dark-green sm:text-4xl">
-                {income.priceRangeValue}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-charcoal/80">
-                {income.priceRangeNote}
-              </p>
+            <div className="flex h-full items-start gap-4 rounded-2xl border border-natural-beige/80 bg-white p-6 shadow-xs sm:p-7">
+              <span
+                className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-light-green/45 text-forest-green ring-1 ring-forest-green/10"
+                aria-hidden="true"
+              >
+                <TrendingUp className="h-7 w-7" />
+              </span>
+              <div>
+                <p className="text-xs font-semibold tracking-[0.14em] text-leaf-green uppercase">
+                  Indicative Market Range
+                </p>
+                <p className="mt-1.5 font-serif text-3xl font-semibold text-dark-green sm:text-4xl">
+                  {income.priceRangeValue}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-charcoal/80">
+                  {income.priceRangeNote}
+                </p>
+              </div>
             </div>
           </MotionReveal>
         </div>
@@ -200,9 +261,12 @@ export function IncomeBreakdown({
 
           <MotionReveal delay={0.08} className="lg:col-span-7">
             <div className="h-full rounded-2xl border border-natural-beige/80 bg-white p-6 sm:p-7">
-              <h3 className="font-serif text-xl font-semibold text-forest-green">
-                {income.expensesHeading}
-              </h3>
+              <div className="flex items-center gap-2.5 text-forest-green">
+                <Receipt className="h-5 w-5 text-leaf-green" aria-hidden="true" />
+                <h3 className="font-serif text-xl font-semibold">
+                  {income.expensesHeading}
+                </h3>
+              </div>
               <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {income.expenses.map((expense) => (
                   <li
@@ -224,7 +288,8 @@ export function IncomeBreakdown({
         {/* Illustrative Table */}
         <MotionReveal delay={0.1} className="mt-6">
           <div className="overflow-hidden rounded-2xl border border-natural-beige/80 bg-white">
-            <div className="border-b border-natural-beige/70 px-6 py-4">
+            <div className="flex items-center gap-2.5 border-b border-natural-beige/70 px-6 py-4">
+              <Coins className="h-5 w-5 text-leaf-green" aria-hidden="true" />
               <h3 className="font-serif text-lg font-semibold text-forest-green">
                 {income.examplesHeading}
               </h3>
@@ -248,7 +313,13 @@ export function IncomeBreakdown({
                         {row.rate}
                       </td>
                       <td className="px-6 py-3.5 font-serif text-base font-semibold text-forest-green">
-                        {row.grossSales}
+                        <span className="inline-flex items-center gap-1.5">
+                          <BadgeIndianRupee
+                            className="h-4 w-4 text-leaf-green"
+                            aria-hidden="true"
+                          />
+                          {row.grossSales}
+                        </span>
                       </td>
                     </tr>
                   ))}
@@ -407,7 +478,7 @@ export function ProjectContact({
 
   return (
     <section
-      id="contact-sasco"
+      id="contact-project"
       className="scroll-mt-24 border-t border-natural-beige/60 bg-white py-14 sm:py-20"
     >
       <Container>

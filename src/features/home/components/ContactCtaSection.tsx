@@ -4,8 +4,11 @@ import { contactInfo } from '@/data/site/contact';
 import { siteImages } from '@/config/images';
 import { Container } from '@/components/layout/Container';
 import { MotionReveal } from '@/components/motion/MotionReveal';
-import { ParallaxImage } from '@/components/motion/ParallaxImage';
 import { Button } from '@/components/ui/Button';
+import {
+  buildCloudinarySrcSet,
+  optimizeCloudinaryUrl,
+} from '@/utils/cloudinary-url';
 
 export function ContactCtaSection() {
   const { contactCta } = homeContent;
@@ -13,15 +16,16 @@ export function ContactCtaSection() {
   return (
     <section className="relative overflow-hidden bg-dark-green py-16 text-white sm:py-24">
       {siteImages.homeHero && (
-        <ParallaxImage className="pointer-events-none absolute inset-0" offset={28}>
-          <img
-            src={siteImages.homeHero}
-            alt=""
-            aria-hidden="true"
-            className="h-full w-full scale-110 object-cover opacity-25"
-            loading="lazy"
-          />
-        </ParallaxImage>
+        <img
+          src={optimizeCloudinaryUrl(siteImages.homeHero, { width: 1400 })}
+          srcSet={buildCloudinarySrcSet(siteImages.homeHero, [640, 1024, 1440])}
+          sizes="100vw"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+          loading="lazy"
+          decoding="async"
+        />
       )}
       <div
         className="absolute inset-0 bg-gradient-to-r from-dark-green/95 via-forest-green/85 to-dark-green/90"
@@ -30,7 +34,7 @@ export function ContactCtaSection() {
 
       <Container className="relative z-10">
         <MotionReveal>
-          <div className="flex flex-col justify-between gap-6 rounded-3xl border border-white/15 bg-dark-green/50 p-6 shadow-lg backdrop-blur-xs sm:gap-8 sm:p-10 lg:flex-row lg:items-center lg:p-12">
+          <div className="flex flex-col justify-between gap-6 rounded-3xl border border-white/15 bg-dark-green/70 p-6 shadow-lg sm:gap-8 sm:p-10 lg:flex-row lg:items-center lg:p-12">
             <div className="max-w-xl">
               <p className="text-xs font-semibold tracking-[0.18em] text-light-green uppercase">
                 {contactCta.eyebrow}

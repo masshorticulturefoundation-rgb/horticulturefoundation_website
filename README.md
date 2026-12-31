@@ -12,7 +12,6 @@ Production frontend website for **Mass Horticulture Foundation**, built with Rea
 1. Copy `.env.example` to `.env`:
    ```env
    VITE_CLOUDINARY_CLOUD_NAME=your_cloud_name
-   VITE_SITE_URL=https://masshorticulture.org
    ```
    *(Never add `CLOUDINARY_API_SECRET` or Admin API keys to `.env`.)*
 2. Install dependencies and start dev server:
@@ -53,5 +52,5 @@ Production frontend website for **Mass Horticulture Foundation**, built with Rea
 
 ## Deployment
 
-- **Vercel**: Uses `vercel.json` for SPA route rewrites. Set `VITE_CLOUDINARY_CLOUD_NAME` and `VITE_SITE_URL` in Project Environment Variables.
+- **Vercel**: Uses `vercel.json` for SPA route rewrites. Set `VITE_CLOUDINARY_CLOUD_NAME` in Project Environment Variables.
 - **Netlify**: Uses `public/_redirects` for SPA route rewrites. Build command: `npm run build`, Publish directory: `dist`.

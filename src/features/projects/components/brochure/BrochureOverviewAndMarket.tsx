@@ -5,6 +5,7 @@ import {
   Clock,
   Flame,
   Flower2,
+  HandCoins,
   Heart,
   IndianRupee,
   Info,
@@ -14,6 +15,7 @@ import {
   Sprout,
   Store,
   Sun,
+  TrendingUp,
 } from 'lucide-react';
 import type { BrochureProjectDetails, Project } from '@/types';
 import { Container } from '@/components/layout/Container';
@@ -362,13 +364,22 @@ export function MarketDemand({
               <h2 className="mt-1.5 font-serif text-3xl font-semibold text-forest-green sm:text-4xl">
                 {marketDemand.heading}
               </h2>
-              <div className="mt-5 rounded-2xl border border-forest-green/20 bg-white p-5 shadow-xs">
-                <p className="text-[11px] font-semibold tracking-[0.14em] text-leaf-green uppercase">
-                  {marketDemand.priceLabel}
-                </p>
-                <p className="mt-1.5 font-serif text-3xl font-semibold text-dark-green sm:text-4xl">
-                  {marketDemand.priceRange}
-                </p>
+              <div className="mt-5 flex items-center gap-4 rounded-2xl border border-forest-green/20 bg-white p-5 shadow-xs">
+                <span
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-light-green/55 text-forest-green"
+                  aria-hidden="true"
+                >
+                  <HandCoins className="h-6 w-6" />
+                </span>
+                <div>
+                  <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] text-leaf-green uppercase">
+                    <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
+                    {marketDemand.priceLabel}
+                  </p>
+                  <p className="mt-1 font-serif text-3xl font-semibold text-dark-green sm:text-4xl">
+                    {marketDemand.priceRange}
+                  </p>
+                </div>
               </div>
             </div>
 

@@ -4,8 +4,6 @@ export const siteConfig = {
   titleTemplate: '%s | Mass Horticulture Foundation',
   defaultDescription:
     'Mass Horticulture Foundation — promoting sustainable horticulture, community empowerment, and farmer support.',
-  baseUrl:
-    (import.meta.env.VITE_SITE_URL as string | undefined)?.trim() ||
-    'https://masshorticulture.org',
+  baseUrl: 'https://www.masshorticulturefoundation.in',
   locale: 'en_IN',
 } as const;
