@@ -28,7 +28,7 @@ export const projects: Project[] = [
       'https://res.cloudinary.com/j3473vc0/image/upload/v1798703339/Gemini_Generated_Image.png',
 
     // Add Cloudinary URL here for the Income, Costs and Profit cover image
-    incomeImage: 'https://res.cloudinary.com/j3473vc0/image/upload/v1798725331/Gemini_Generated_Image_1.png',
+    incomeImage: 'https://res.cloudinary.com/j3473vc0/image/upload/v1798778915/income.png',
 
     isPublished: true,
     featured: true,
