@@ -84,18 +84,44 @@ export function Footer() {
                   <span>{contactInfo.address}</span>
                 </li>
               )}
-              <li className="flex items-center gap-2.5">
+              <li className="flex items-start gap-2.5">
                 <Phone
-                  className="h-4 w-4 shrink-0 text-light-green"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-light-green"
                   aria-hidden="true"
                 />
-                <a
-                  href={`tel:${contactInfo.phone}`}
-                  className="transition-colors hover:text-light-green"
-                >
-                  {contactInfo.phone}
-                </a>
+                <div>
+                  {contactInfo.phoneLabel && (
+                    <span className="block text-[11px] text-warm-ivory/65">
+                      {contactInfo.phoneLabel}
+                    </span>
+                  )}
+                  <a
+                    href={`tel:${contactInfo.phone.replace(/\s+/g, '')}`}
+                    className="transition-colors hover:text-light-green"
+                  >
+                    {contactInfo.phone}
+                  </a>
+                </div>
               </li>
+              {contactInfo.landline && (
+                <li className="flex items-start gap-2.5">
+                  <Phone
+                    className="mt-0.5 h-4 w-4 shrink-0 text-light-green"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <span className="block text-[11px] text-warm-ivory/65">
+                      {contactInfo.landlineLabel ?? 'Landline'}
+                    </span>
+                    <a
+                      href={`tel:${contactInfo.landline.replace(/\s+/g, '')}`}
+                      className="transition-colors hover:text-light-green"
+                    >
+                      {contactInfo.landline}
+                    </a>
+                  </div>
+                </li>
+              )}
               <li className="flex items-center gap-2.5">
                 <Mail
                   className="h-4 w-4 shrink-0 text-light-green"

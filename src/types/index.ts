@@ -21,6 +21,9 @@ export interface NavItem {
 
 export interface ContactInfo {
   phone: string;
+  phoneLabel?: string;
+  landline?: string;
+  landlineLabel?: string;
   whatsapp?: string;
   email: string;
   address?: string;
@@ -187,6 +190,7 @@ export interface BrochureProjectDetails {
     addressLines: string[];
     fullAddress: string;
     phone: string;
+    landline?: string;
     coordinatorRoleLabel: string;
   };
   overview: {

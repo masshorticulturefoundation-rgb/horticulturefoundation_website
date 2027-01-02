@@ -226,7 +226,8 @@ export const projects: Project[] = [
         ],
         fullAddress:
           'Arogyamatha Junction, Kottathara, Attappadi, Kottathara P.O., PIN 678581, Palakkad District, Kerala.',
-        phone: '8921192156',
+        phone: '8848276479',
+        landline: '04922 223156',
         coordinatorRoleLabel: 'Chief Project Coordinator (Mass Horticulture Foundation)',
       },
 

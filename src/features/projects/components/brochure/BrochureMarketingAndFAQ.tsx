@@ -507,13 +507,25 @@ export function ProjectContact({
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Button
                   as="a"
-                  href={`tel:${organisation.phone}`}
+                  href={`tel:${organisation.phone.replace(/\s+/g, '')}`}
                   variant="accent"
                   size="lg"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
-                  Call {organisation.phone}
+                  Chief Project Coordinator: {organisation.phone}
                 </Button>
+                {organisation.landline && (
+                  <Button
+                    as="a"
+                    href={`tel:${organisation.landline.replace(/\s+/g, '')}`}
+                    variant="outline"
+                    size="lg"
+                    className="border-white/40 text-white hover:border-white hover:bg-white/10"
+                  >
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    Landline: {organisation.landline}
+                  </Button>
+                )}
                 <Button
                   as="link"
                   to="/contact"

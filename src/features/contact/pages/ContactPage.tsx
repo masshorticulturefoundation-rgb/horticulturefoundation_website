@@ -24,7 +24,10 @@ export function ContactPage() {
 
   const details = [
     { icon: Mail, label: 'Email', value: contactInfo.email, href: `mailto:${contactInfo.email}?subject=${subject}`, external: false },
-    { icon: Phone, label: 'Phone', value: contactInfo.phone, href: `tel:${contactInfo.phone}`, external: false },
+    { icon: Phone, label: contactInfo.phoneLabel ?? 'Phone', value: contactInfo.phone, href: `tel:${contactInfo.phone.replace(/\s+/g, '')}`, external: false },
+    ...(contactInfo.landline
+      ? [{ icon: Phone, label: contactInfo.landlineLabel ?? 'Landline', value: contactInfo.landline, href: `tel:${contactInfo.landline.replace(/\s+/g, '')}`, external: false }]
+      : []),
     ...(contactInfo.whatsapp
       ? [{ icon: MessageCircle, label: 'WhatsApp', value: 'Chat with us', href: `https://wa.me/${contactInfo.whatsapp.replace(/\D/g, '')}?text=${message}`, external: true }]
       : []),
@@ -41,7 +44,15 @@ export function ContactPage() {
         title="Let’s Grow Together"
         backgroundImage={siteImages.contactBanner}
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Contact' }]}
-        marqueeItems={['Direct Enquiries', contactInfo.phone, contactInfo.email, 'Palakkad, Kerala']}
+        marqueeItems={[
+          'Direct Enquiries',
+          `${contactInfo.phoneLabel ?? 'Phone'}: ${contactInfo.phone}`,
+          ...(contactInfo.landline
+            ? [`${contactInfo.landlineLabel ?? 'Landline'}: ${contactInfo.landline}`]
+            : []),
+          contactInfo.email,
+          'Palakkad, Kerala',
+        ]}
       />
 
       <section className="overflow-x-clip bg-white py-10 sm:py-16 lg:py-24">
