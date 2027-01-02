@@ -1,5 +1,5 @@
 import { m, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { contactInfo } from '@/data/site/contact';
 import { organization } from '@/data/site/organization';
 import { organizationLocation } from '@/config/location';
@@ -30,6 +30,19 @@ export function ContactPage() {
       : []),
     ...(contactInfo.whatsapp
       ? [{ icon: MessageCircle, label: 'WhatsApp', value: 'Chat with us', href: `https://wa.me/${contactInfo.whatsapp.replace(/\D/g, '')}?text=${message}`, external: true }]
+      : []),
+    ...(contactInfo.officeHours
+      ? [
+          {
+            icon: Clock,
+            label: 'Office Hours',
+            value: contactInfo.officeHolidayNote
+              ? `${contactInfo.officeHours} (${contactInfo.officeHolidayNote})`
+              : contactInfo.officeHours,
+            href: null,
+            external: false,
+          },
+        ]
       : []),
     { icon: MapPin, label: 'Location', value: addressLines.join(', '), href: directionsUrl, external: true },
   ];

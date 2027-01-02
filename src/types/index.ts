@@ -24,6 +24,8 @@ export interface ContactInfo {
   phoneLabel?: string;
   landline?: string;
   landlineLabel?: string;
+  officeHours?: string;
+  officeHolidayNote?: string;
   whatsapp?: string;
   email: string;
   address?: string;

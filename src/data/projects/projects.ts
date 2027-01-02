@@ -16,7 +16,7 @@ export const projects: Project[] = [
       'An integrated Hybrid Bush Jasmine (Gundumalli Jasmine) cultivation initiative across Palakkad District by Mass Horticulture Foundation, designed to create additional income opportunities for homemakers and local households through planting material support, practical cultivation training, regular field monitoring, organised flower collection and direct marketing assistance.',
 
     image:
-      'https://res.cloudinary.com/j3473vc0/image/upload/v1798690837/Gemini_Generated_Image_1.png',
+      'https://res.cloudinary.com/j3473vc0/image/upload/v1798894643/Gemini_Generated_Image_1.png',
 
     overviewImage:
       'https://res.cloudinary.com/j3473vc0/image/upload/v1798690837/Gemini_Generated_Image_2.png',
@@ -193,8 +193,7 @@ export const projects: Project[] = [
     ],
 
     gallery: [
-      
-      'https://res.cloudinary.com/j3473vc0/image/upload/v1798690837/Gemini_Generated_Image_1.png',
+      'https://res.cloudinary.com/j3473vc0/image/upload/v1798894643/Gemini_Generated_Image_1.png',
     ],
 
     // COMPLETE BROCHURE-BASED STRUCTURED DATA (Mass Horticulture Foundation)

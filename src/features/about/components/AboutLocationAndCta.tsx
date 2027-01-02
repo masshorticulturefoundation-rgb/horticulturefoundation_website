@@ -1,7 +1,8 @@
 import { useRef, type PointerEvent, type ReactNode } from 'react';
 import { m, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
-import { ArrowRight, ExternalLink, MapPin } from 'lucide-react';
+import { ArrowRight, Clock, ExternalLink, MapPin } from 'lucide-react';
 import { aboutContent } from '@/data/about/about-content';
+import { contactInfo } from '@/data/site/contact';
 import { organizationLocation } from '@/config/location';
 import { siteImages } from '@/config/images';
 import { Container } from '@/components/layout/Container';
@@ -91,6 +92,24 @@ export function AboutLocationAndCta() {
                     </span>
                   ))}
                 </address>
+                {contactInfo.officeHours && (
+                  <div className="mt-4 flex items-start gap-2.5 border-t border-white/15 pt-3.5 text-sm text-white/90">
+                    <Clock
+                      className="mt-0.5 h-4 w-4 shrink-0 text-light-green"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <p className="font-semibold text-white">
+                        {contactInfo.officeHours}
+                      </p>
+                      {contactInfo.officeHolidayNote && (
+                        <p className="text-xs text-light-green/90">
+                          {contactInfo.officeHolidayNote}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
                 {directionsUrl && (
                   <a
                     href={directionsUrl}
